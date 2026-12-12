@@ -22,6 +22,9 @@ func TestManifestIsValid(t *testing.T) {
 	// candidate entry uses an image that this project builds and pushes.
 	rcImageRe := regexp.MustCompile(`^ghcr\.io/rafpe/kind-node:v(\d+\.\d+\.\d+-rc\.\d+)@sha256:[0-9a-f]{64}$`)
 	for i, e := range sup {
+		if !semver.IsValid("v" + e.Version) {
+			t.Fatalf("entry %d: version %q is not valid semver", i, e.Version)
+		}
 		m := imageRe.FindStringSubmatch(e.Image)
 		if m == nil {
 			m = rcImageRe.FindStringSubmatch(e.Image)

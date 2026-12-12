@@ -118,6 +118,26 @@ Two independent triggers, in the order they usually happen:
      `.github/dependabot.yml` proposes them as a single PR for that reason.
    - Run the full matrix before merging: `gh workflow run e2e.yaml --ref <branch>`.
 
+### Testing a release candidate
+
+kind publishes no node image for a Kubernetes release candidate. To test an RC
+before GA, a maintainer builds and pushes the image:
+
+1. Build the image for each runner architecture:
+   `kind build node-image v<X.Y.Z-rc.N> --type release --arch <amd64|arm64> --image ghcr.io/rafpe/kind-node:v<X.Y.Z-rc.N>-<arch>`.
+   Use the kind version in `.kind`.
+2. Push both images. Join them with
+   `docker buildx imagetools create -t ghcr.io/rafpe/kind-node:v<X.Y.Z-rc.N> <amd64 image> <arm64 image>`.
+3. Make sure the package is public. CI pulls it without a registry login.
+4. Add the RC as the first manifest entry, pinned by the index digest. Keep
+   the three GA minors. `TestManifestIsValid` accepts `ghcr.io/rafpe/kind-node`
+   only for an `-rc.N` version.
+5. Set the `k8s.io/*` staging modules to the matching `v0.<minor>.0-rc.N`.
+
+Do not merge an RC branch to `main`. A release runs only the first manifest
+entry and builds with the RC modules. Rebase the GA bump onto the RC branch,
+and merge after GA. Then delete the RC image from ghcr.
+
 ## Test doubles
 
 Two package suffixes, two meanings, each following the library it mirrors:

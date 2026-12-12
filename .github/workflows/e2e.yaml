@@ -158,7 +158,15 @@ jobs:
           # invariant. The Go unit tests enforce the same rules; this catches
           # a manifest broken in ways that dodge them.
           jq -e '.supported | length > 0' "$manifest" >/dev/null
-          jq -r '.supported[].version' "$manifest" | sort -rV -c
+          # Semver order, not sort -V: sort -V puts 1.38.0-rc.1 after
+          # 1.38.0. Accepts X.Y.Z and X.Y.Z-rc.N only, strictly descending.
+          jq -e '
+            (.supported | length) as $n
+            | [.supported[].version
+                | capture("^(?<maj>[0-9]+)\\.(?<min>[0-9]+)\\.(?<pat>[0-9]+)(-rc\\.(?<rc>[0-9]+))?$")
+                | [(.maj|tonumber), (.min|tonumber), (.pat|tonumber), (if .rc then 0 else 1 end), ((.rc // "0")|tonumber)]]
+            | length == $n and . == (sort | reverse) and (unique | length) == length
+          ' "$manifest" >/dev/null
           if [ "$FULL_MATRIX" = "true" ]; then
             k8s=$(jq -c '[.supported[].version]' "$manifest")
           else
