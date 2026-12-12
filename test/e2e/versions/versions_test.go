@@ -18,10 +18,16 @@ func TestManifestIsValid(t *testing.T) {
 		t.Fatal("manifest declares no supported versions")
 	}
 	imageRe := regexp.MustCompile(`^kindest/node:v(\d+\.\d+\.\d+)@sha256:[0-9a-f]{64}$`)
+	// kind publishes no node image for a release candidate, so a release
+	// candidate entry uses an image that this project builds and pushes.
+	rcImageRe := regexp.MustCompile(`^ghcr\.io/rafpe/kind-node:v(\d+\.\d+\.\d+-rc\.\d+)@sha256:[0-9a-f]{64}$`)
 	for i, e := range sup {
 		m := imageRe.FindStringSubmatch(e.Image)
 		if m == nil {
-			t.Fatalf("entry %d: image %q is not a digest-pinned kindest/node reference", i, e.Image)
+			m = rcImageRe.FindStringSubmatch(e.Image)
+		}
+		if m == nil {
+			t.Fatalf("entry %d: image %q is not a digest-pinned kindest/node or ghcr.io/rafpe/kind-node release candidate reference", i, e.Image)
 		}
 		if m[1] != e.Version {
 			t.Fatalf("entry %d: image tag %q does not match version %q", i, m[1], e.Version)

@@ -26,9 +26,9 @@ func TestSignRoundTrip(t *testing.T) {
 		t.Fatalf("Sign() error = %v", err)
 	}
 
-	jws, err := jose.ParseSigned(signed, []jose.SignatureAlgorithm{jose.RS256})
+	jws, err := jose.ParseSignedCompact(signed, []jose.SignatureAlgorithm{jose.RS256})
 	if err != nil {
-		t.Fatalf("ParseSigned() error = %v", err)
+		t.Fatalf("ParseSignedCompact() error = %v", err)
 	}
 	verified, err := jws.Verify(&bundle.Key.PublicKey)
 	if err != nil {

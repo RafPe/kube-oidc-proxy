@@ -17,7 +17,7 @@ help:  ## display this help
 # golangci-lint is installed via the upstream, GOOS/GOARCH-aware installer,
 # pinned to a supported v2 release. Keep this in lockstep with the version the
 # CI lint job pins (see .github/workflows/test.yaml) so local and CI agree.
-GOLANGCILINT_VERSION := v2.12.2
+GOLANGCILINT_VERSION := v2.16.0
 # kubectl version used only as a download fallback when no system kubectl is on
 # PATH (the e2e suite prefers the host's kubectl, see the $(BINDIR)/kubectl rule).
 KUBECTL_VERSION ?= v1.37.0
