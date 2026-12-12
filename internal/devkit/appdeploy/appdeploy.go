@@ -105,7 +105,7 @@ func Create(ctx context.Context, client kubernetes.Interface, app App) (*keybund
 			Ports: []corev1.ServicePort{{
 				Port:       Port,
 				Protocol:   corev1.ProtocolTCP,
-				TargetPort: intstr.FromInt(Port),
+				TargetPort: intstr.FromInt32(Port),
 				NodePort:   nodePort,
 			}},
 			Type:     app.ServiceType,
