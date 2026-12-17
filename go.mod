@@ -21,11 +21,11 @@ require (
 	golang.org/x/sync v0.25.0
 	golang.org/x/term v0.48.0
 	golang.org/x/time v0.16.0
-	k8s.io/api v0.38.0-rc.1
-	k8s.io/apimachinery v0.38.0-rc.1
-	k8s.io/apiserver v0.38.0-rc.1
-	k8s.io/client-go v0.38.0-rc.1
-	k8s.io/component-base v0.38.0-rc.1
+	k8s.io/api v0.38.0
+	k8s.io/apimachinery v0.38.0
+	k8s.io/apiserver v0.38.0
+	k8s.io/client-go v0.38.0
+	k8s.io/component-base v0.38.0
 	k8s.io/klog/v2 v2.140.0
 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730
@@ -112,9 +112,9 @@ require (
 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
 	gopkg.in/inf.v0 v0.9.1 // indirect
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1 // indirect
-	k8s.io/kms v0.38.0-rc.1 // indirect
+	k8s.io/kms v0.38.0 // indirect
 	k8s.io/kube-openapi v0.0.0-20261014044854-ca3452a79603 // indirect
-	k8s.io/streaming v0.38.0-rc.1 // indirect
+	k8s.io/streaming v0.38.0 // indirect
 	sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.37.1 // indirect
 	sigs.k8s.io/randfill v1.0.0 // indirect
 	sigs.k8s.io/structured-merge-diff/v7 v7.0.1 // indirect
