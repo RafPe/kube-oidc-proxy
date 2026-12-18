@@ -98,7 +98,7 @@ func (h *Helper) DeployProxyWithExtras(ctx context.Context, ns *corev1.Namespace
 			ProbeHandler: corev1.ProbeHandler{
 				HTTPGet: &corev1.HTTPGetAction{
 					Path: "/ready",
-					Port: intstr.FromInt(8080),
+					Port: intstr.FromInt32(8080),
 				},
 			},
 			InitialDelaySeconds: 1,

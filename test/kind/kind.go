@@ -137,6 +137,10 @@ func (k *Kind) Create() error {
 		return k.errDestroy(fmt.Errorf("failed to wait for nodes to become ready: %w", err))
 	}
 
+	if err := k.checkServerVersion(); err != nil {
+		return k.errDestroy(err)
+	}
+
 	if err := k.waitForCoreDNSReady(); err != nil {
 		return k.errDestroy(fmt.Errorf("failed to wait for DNS pods to become ready: %w", err))
 	}
@@ -144,6 +148,37 @@ func (k *Kind) Create() error {
 	slog.Info("kind: cluster ready", slog.String("cluster", clusterName))
 
 	return nil
+}
+
+// checkServerVersion fails when the API server reports a version other than
+// the node image tag. A mislabeled image would otherwise run the suite against
+// a different Kubernetes version under the expected version's name.
+func (k *Kind) checkServerVersion() error {
+	want, err := imageTag(k.nodeImage)
+	if err != nil {
+		return err
+	}
+	info, err := k.client.Discovery().ServerVersion()
+	if err != nil {
+		return fmt.Errorf("failed to read the API server version: %w", err)
+	}
+	if info.GitVersion != want {
+		return fmt.Errorf("API server reports version %q, but node image %q is tagged %q", info.GitVersion, k.nodeImage, want)
+	}
+	slog.Info("kind: API server version matches node image", slog.String("version", info.GitVersion))
+	return nil
+}
+
+// imageTag returns the tag of an image reference such as
+// "kindest/node:v1.37.0@sha256:...".
+func imageTag(image string) (string, error) {
+	name, _, _ := strings.Cut(image, "@")
+	slash := strings.LastIndex(name, "/")
+	colon := strings.LastIndex(name, ":")
+	if colon <= slash {
+		return "", fmt.Errorf("node image %q has no tag", image)
+	}
+	return name[colon+1:], nil
 }
 
 // DeleteCluster deletes the named kind cluster. It writes the cluster's

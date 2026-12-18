@@ -17,10 +17,10 @@ help:  ## display this help
 # golangci-lint is installed via the upstream, GOOS/GOARCH-aware installer,
 # pinned to a supported v2 release. Keep this in lockstep with the version the
 # CI lint job pins (see .github/workflows/test.yaml) so local and CI agree.
-GOLANGCILINT_VERSION := v2.12.2
+GOLANGCILINT_VERSION := v2.16.0
 # kubectl version used only as a download fallback when no system kubectl is on
 # PATH (the e2e suite prefers the host's kubectl, see the $(BINDIR)/kubectl rule).
-KUBECTL_VERSION ?= v1.37.0
+KUBECTL_VERSION ?= v1.38.0
 KUBECTL_OS   := $(shell go env GOOS)
 KUBECTL_ARCH := $(shell go env GOARCH)
 
@@ -45,14 +45,16 @@ $(BINDIR)/kubectl:
 
 # Install golangci-lint using the upstream installer, pinned to the release
 # tag. The installer picks the correct GOOS/GOARCH artifact, replacing the old
-# amd64-only, hardcoded-hash download.
-$(BINDIR)/golangci-lint:
-	mkdir -p $(BINDIR)
+# amd64-only, hardcoded-hash download. The path contains the version, so a
+# version bump installs a new binary instead of reusing an older one.
+GOLANGCILINT := $(BINDIR)/golangci-lint-$(GOLANGCILINT_VERSION)/golangci-lint
+$(GOLANGCILINT):
+	mkdir -p $(dir $(GOLANGCILINT))
 	curl --fail -sSfL \
 		https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCILINT_VERSION)/install.sh \
-		| sh -s -- -b $(BINDIR) $(GOLANGCILINT_VERSION)
+		| sh -s -- -b $(dir $(GOLANGCILINT)) $(GOLANGCILINT_VERSION)
 
-depend: $(BINDIR)/mockgen $(BINDIR)/kubectl $(BINDIR)/golangci-lint
+depend: $(BINDIR)/mockgen $(BINDIR)/kubectl $(GOLANGCILINT)
 
 verify_boilerplate:
 	$(HACK_DIR)/verify-boilerplate.sh
@@ -75,8 +77,8 @@ go_vet:
 	go vet ./...
 	go vet -tags logcheck,e2e ./...
 
-go_lint: $(BINDIR)/golangci-lint ## lint golang code for problems
-	$(BINDIR)/golangci-lint run --timeout 5m ./...
+go_lint: $(GOLANGCILINT) ## lint golang code for problems
+	$(GOLANGCILINT) run --timeout 5m ./...
 
 clean: ## clean up created files
 	rm -rf \

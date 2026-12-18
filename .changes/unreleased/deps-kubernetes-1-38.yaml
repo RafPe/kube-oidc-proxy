@@ -1,0 +1,2 @@
+kind: Dependencies
+body: Bump the k8s.io staging modules (api, apimachinery, apiserver, client-go, component-base, kms and streaming) from 0.37.2 to 0.38.0, golang.org/x/net from 0.62.0 to 0.64.0 and golang.org/x/crypto from 0.58.0 to 0.60.0. With them, `go mod tidy` replaces github.com/coreos/go-oidc 2.5.0 with github.com/coreos/go-oidc/v3 3.22.0, and moves OpenTelemetry from 1.47.0 to 1.48.0 and google.golang.org/grpc from 1.83.2 to 1.85.0. The lint job uses golangci-lint v2.16.0.
