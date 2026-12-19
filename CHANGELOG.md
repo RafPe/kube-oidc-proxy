@@ -1,6 +1,13 @@
 # Unreleased
 <!-- next-release -->
 
+## [2.3.0] - 2026-12-19
+
+- Bump the k8s.io staging modules (api, apimachinery, apiserver, client-go, component-base, kms and streaming) from 0.37.2 to 0.38.0, golang.org/x/net from 0.62.0 to 0.64.0 and golang.org/x/crypto from 0.58.0 to 0.60.0. With them, `go mod tidy` replaces github.com/coreos/go-oidc 2.5.0 with github.com/coreos/go-oidc/v3 3.22.0, and moves OpenTelemetry from 1.47.0 to 1.48.0 and google.golang.org/grpc from 1.83.2 to 1.85.0. The lint job uses golangci-lint v2.16.0.
+- A build from source needs Go 1.27 or later, because the k8s.io v0.38 libraries need it.
+- The e2e tests run on Kubernetes 1.38, 1.37 and 1.36. Kubernetes 1.35 is no longer tested.
+- The proxy accepts an OIDC token up to 5 minutes before its `nbf` time. The limit was 1 minute. The k8s.io/apiserver v0.38 authenticator uses go-oidc v3, which sets this limit.
+
 ## [2.2.0] - 2026-11-20
 
 - Bump github.com/prometheus/client_golang from 1.24.1 to 1.25.0, github.com/prometheus/common from 0.73.1 to 0.74.0, github.com/spf13/pflag from 1.0.10 to 1.1.0, golang.org/x/term from 0.47.0 to 0.48.0 and golang.org/x/time from 0.15.0 to 0.16.0, with github.com/prometheus/procfs, golang.org/x/net, x/oauth2, x/sys, go.yaml.in/yaml/v2 and github.com/pandatix/go-abnf moved along by `go mod tidy`. In `go.sum`, `go mod tidy` also moves github.com/klauspost/compress from 1.19.1 to 1.20.1.
