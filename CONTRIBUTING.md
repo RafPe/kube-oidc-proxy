@@ -10,7 +10,7 @@ logs.
 
 ## Development
 
-- Requires Go 1.26+, Docker, and [kind](https://kind.sigs.k8s.io/).
+- Requires Go 1.27+, Docker, and [kind](https://kind.sigs.k8s.io/).
 - Unit tests: `go test ./cmd/... ./pkg/...`
 - Generated files (mocks, the event table): `make generate`.
 - End-to-end suite on a local kind cluster: `make e2e` (see
