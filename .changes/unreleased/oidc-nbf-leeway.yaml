@@ -1,2 +1,0 @@
-kind: Changed
-body: The proxy accepts an OIDC token up to 5 minutes before its `nbf` time. The limit was 1 minute. The k8s.io/apiserver v0.38 authenticator uses go-oidc v3, which sets this limit.
