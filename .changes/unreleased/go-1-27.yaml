@@ -1,2 +1,0 @@
-kind: Changed
-body: A build from source needs Go 1.27 or later, because the k8s.io v0.38 libraries need it.

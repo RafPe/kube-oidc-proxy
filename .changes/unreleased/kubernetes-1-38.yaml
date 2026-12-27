@@ -1,2 +1,0 @@
-kind: Changed
-body: The e2e tests run on Kubernetes 1.38, 1.37 and 1.36. Kubernetes 1.35 is no longer tested.
