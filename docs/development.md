@@ -24,7 +24,7 @@ the proxy in production see [operations](./operations.md).
 
 ## Build and test
 
-Building `kube-oidc-proxy` requires Go 1.26 or higher.
+Building `kube-oidc-proxy` requires Go 1.27 or higher.
 
 ### Local dev cluster
 
